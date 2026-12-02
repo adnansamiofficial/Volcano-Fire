@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<title>Free Fire Tournament Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;
+--bg:#0a0a0f;--card:#13131b;--in:#0d0d14;--tx:#f1f1f6;--mu:#8b8ba0;--bd:#262634;--or:#ff6a00;--yl:#ffc400;--gn:#2ee6a0;--rd:#ff4155;
+--hd:Rajdhani,"Hind Siliguri",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font-family:"Hind Siliguri",Rajdhani,system-ui,sans-serif;font-size:14.5px;line-height:1.45;
+background:radial-gradient(900px 420px at 90% -8%,rgba(255,106,0,.2),transparent 70%),radial-gradient(600px 300px at -5% 30%,rgba(255,196,0,.06),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.018) 0 2px,transparent 2px 16px),var(--bg)}
+.w{max-width:1080px;margin:0 auto;padding:18px 14px 44px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.lg{width:48px;height:48px;background:linear-gradient(160deg,var(--yl),var(--or));color:#1a0a00;display:grid;place-items:center;flex:none;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.lg svg{width:26px;height:26px;fill:#1a0a00;stroke:none}
+header h1{margin:0;font-family:var(--hd);font-weight:700;font-style:italic;font-size:32px;line-height:1;letter-spacing:.02em;background:linear-gradient(90deg,var(--yl),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:3px 0 0;font-family:var(--hd);font-weight:600;font-size:12.5px;letter-spacing:.28em;color:var(--mu)}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.card::before{content:"";position:absolute;left:-1px;top:-1px;width:42px;height:3px;background:linear-gradient(90deg,var(--or),var(--yl))}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.hero{grid-column:1/-1;padding:20px 22px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:flex-end;justify-content:space-between;border-color:rgba(255,106,0,.5);background:linear-gradient(115deg,#241205,var(--card) 65%);box-shadow:0 0 44px rgba(255,106,0,.12)}
+.hero small,.k span{font-family:var(--hd);font-weight:600;letter-spacing:.14em;font-size:12px;color:var(--mu);display:block;text-transform:uppercase}
+.hero .net{font-family:var(--hd);font-weight:700;font-size:46px;line-height:1.05;display:block}
+.hero .net.pos{color:var(--gn);text-shadow:0 0 26px rgba(46,230,160,.35)}
+.hero .net.neg{color:var(--rd);text-shadow:0 0 26px rgba(255,65,85,.35)}
+.hero .hm{display:flex;gap:30px}
+.hero .hm b{font-family:var(--hd);font-size:24px;font-weight:700;display:block}
+.k{padding:14px 14px 12px;display:flex;gap:12px;align-items:center}
+.ki{width:38px;height:38px;border-radius:4px;background:rgba(255,106,0,.12);color:var(--or);display:grid;place-items:center;flex:none}
+.k b{font-family:var(--hd);font-size:25px;font-weight:700;line-height:1.1}
+.sec{padding:18px;margin-bottom:14px}
+.sh{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-family:var(--hd);font-size:17px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.sh svg{color:var(--or)}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.cap{grid-column:1/-1;font-family:var(--hd);font-size:12.5px;font-weight:600;letter-spacing:.14em;color:var(--or);text-transform:uppercase;padding-top:10px;border-top:1px dashed var(--bd);margin-top:4px}
+.cap em{font-style:normal;color:var(--mu);letter-spacing:.02em;text-transform:none;font-family:"Hind Siliguri",sans-serif;font-weight:400}
+label{font-size:12px;color:var(--mu);display:block;margin-bottom:4px}
+input,select{width:100%;height:42px;padding:0 11px;border-radius:4px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font:inherit;outline:0;transition:border .15s,box-shadow .15s}
+input:focus,select:focus{border-color:var(--or);box-shadow:0 0 0 3px rgba(255,106,0,.2)}
+select:disabled{opacity:.35;cursor:not-allowed}
+.tm{display:flex;gap:6px}
+.btn{height:42px;padding:0 26px;border:0;background:linear-gradient(90deg,var(--or),var(--yl));color:#1a0a00;font-family:var(--hd),sans-serif;font-weight:700;font-size:16px;letter-spacing:.06em;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.btn:hover{filter:brightness(1.1)}
+.btn.o{height:34px;padding:0 18px;background:#262634;color:var(--tx);font-size:14px;letter-spacing:.04em}
+.btn.o:hover{background:#34344a;filter:none}
+.pv{height:42px;display:flex;align-items:center;font-family:var(--hd);font-size:22px;font-weight:700}
+.tb1{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:32px;padding:0 16px;border:0;background:#1d1d29;color:var(--mu);font:inherit;font-size:13px;cursor:pointer;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.chip.on{background:var(--or);color:#1a0a00;font-weight:600}
+.ac{margin-left:auto;display:flex;gap:6px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:780px}
+th{font-family:var(--hd);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--or);font-weight:700;text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--bd);white-space:nowrap;vertical-align:middle}
+tbody tr:hover{background:rgba(255,106,0,.05)}
+tbody tr:last-child td{border-bottom:0}
+td small{display:block;color:var(--mu);font-size:12px}
+td.nt{white-space:normal;max-width:170px;color:var(--mu);font-size:13px}
+.r{text-align:right}
+.mn{font-family:var(--hd);font-size:17px;font-weight:600}
+.pill{display:inline-block;padding:2px 11px;font-family:var(--hd);font-size:16px;font-weight:700;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.pill.pos{background:rgba(46,230,160,.14);color:var(--gn)}.pill.neg{background:rgba(255,65,85,.14);color:var(--rd)}.pill.zr{background:#222230;color:var(--mu)}
+.pos{color:var(--gn)}.neg{color:var(--rd)}
+.stg{display:flex;align-items:center;gap:4px}
+.sg{padding:3px 10px;border-radius:3px;font-size:12.5px;font-weight:600}
+.sg.yes{background:rgba(46,230,160,.13);color:var(--gn)}.sg.no{background:rgba(255,65,85,.13);color:var(--rd)}.sg.wait{background:rgba(255,196,0,.13);color:var(--yl)}
+.sg.bh{background:linear-gradient(90deg,var(--or),var(--yl));color:#1a0a00;font-family:var(--hd);font-size:14px;letter-spacing:.08em}
+.ln{width:10px;height:2px;background:var(--bd)}
+.x{border:0;background:none;color:var(--mu);cursor:pointer;padding:5px 7px;border-radius:4px;font:inherit}
+.x:hover{background:#222230;color:var(--tx)}.x.d:hover{color:var(--rd)}
+.e{text-align:center;color:var(--mu);padding:38px 0}
+.ft{color:var(--mu);font-size:12px;text-align:center;margin-top:6px}
+@media(max-width:720px){
+ .hero .net{font-size:38px}
+ table{min-width:0}thead{display:none}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:14px 2px;border-bottom:1px solid var(--bd)}
+ tbody tr:last-child{border-bottom:0}
+ td{border:0;padding:0;white-space:normal;max-width:none}
+ td::before{content:attr(data-l);display:block;font-family:var(--hd);font-size:11px;letter-spacing:.14em;color:var(--mu);text-transform:uppercase}
+ td.r{text-align:left}
+ td.fw{grid-column:1/-1}
+ td.e{grid-column:1/-1}
+ td.e::before{content:none}
+ td.ax{grid-column:1/-1;display:flex;justify-content:flex-end;gap:4px}
+ td.ax::before{content:none}
+ .ac{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+<div class="lg"><svg viewBox="0 0 24 24"><path d="M12 2c.6 3.2-1.2 4.8-2.6 6.4C8 10 7 11.4 7 13.6A5 5 0 0017 14c0-1.6-.6-2.8-1.4-3.8.1 1.2-.3 2-1 2.6.5-3.4-.7-6.2-2.6-10.8zM12 22a4 4 0 01-3.2-6.4c.2 1.2 1 1.8 1.8 2 -.2-1.4.4-2.6 1.4-3.6.5 1.4 2.2 2.2 2.2 4.4A4 4 0 0112 22z"/></svg></div>
+<div><h1>FREE FIRE</h1><p>TOURNAMENT TRACKER</p></div>
+</header>
+
+<div class="kp" id="st"></div>
+
+<form class="card sec" id="f">
+<h2 class="sh"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="ft">নতুন টুর্নামেন্ট</span></h2>
+<div class="fg">
+<div><label>তারিখ</label><input type="date" id="d" required></div>
+<div><label>সময়</label><div class="tm"><select id="hh"></select><select id="mm"></select><select id="ap"><option>AM</option><option>PM</option></select></div></div>
+<div style="grid-column:span 2;min-width:170px"><label>টুর্নামেন্টের নাম</label><input id="n" required placeholder="যেমন: Daily Cup"></div>
+<div class="cap">টাকার হিসাব</div>
+<div><label>এন্ট্রি ফি (৳)</label><input type="number" id="fee" min="0" value="0" required></div>
+<div><label>প্রাইজ পেয়েছি (৳)</label><input type="number" id="pz" min="0" value="0" required></div>
+<div><label>লাভ / লস</label><div class="pv" id="pv">৳0</div></div>
+<div class="cap">ধাপ <em>— কোয়ালিফায়ার ➜ সেমি ফাইনাল ➜ ফাইনাল (আগের ধাপে পাস করলে তবেই পরেরটা খুলবে)</em></div>
+<div><label>১. কোয়ালিফায়ার</label><select id="qs"></select></div>
+<div><label>২. সেমি ফাইনাল</label><select id="ss"></select></div>
+<div><label>৩. ফাইনাল</label><select id="fs"></select></div>
+<div style="grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end">
+<div><label>নোট (ঐচ্ছিক)</label><input id="nt" placeholder="কিছু লিখে রাখতে চাইলে"></div>
+<button class="btn" id="sb">যোগ করো</button></div>
+</div>
+</form>
+
+<section class="card sec">
+<div class="tb1">
+<div class="chips" id="ch"></div>
+<div class="ac">
+<button class="btn o" id="csv" type="button">CSV</button>
+<button class="btn o" id="bk" type="button">ব্যাকআপ</button>
+<button class="btn o" id="rs" type="button">রিস্টোর</button>
+<input type="file" id="fi" accept=".json" hidden>
+</div></div>
+<div class="tw"><table>
+<thead><tr><th>তারিখ ও সময়</th><th>টুর্নামেন্ট</th><th class="r">ফি</th><th class="r">প্রাইজ</th><th class="r">লাভ/লস</th><th>অবস্থা</th><th>নোট</th><th></th></tr></thead>
+<tbody id="tb"></tbody></table></div>
+</section>
+<p class="ft">ডাটা এই ব্রাউজারেই সেভ থাকে। ডিভাইস বদলালে বা ক্যাশ মুছলে হারাতে পারে, তাই মাঝে মাঝে "ব্যাকআপ" নিয়ে রাখো।</p>
+</div>
+<script>
+var K="tour-data-v1",rows=[],ed=null,flt="";
+var $=function(i){return document.getElementById(i)};
+function fix(){rows.forEach(function(r){if(r.qs===undefined){r.qs=r.q||"";r.ss="";r.fs=""}if(!r.t)r.t=""})}
+function load(){try{rows=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){rows=[]}fix()}
+function save(){try{localStorage.setItem(K,JSON.stringify(rows))}catch(e){}}
+function fm(n){return (n<0?"-":"")+"৳"+Math.abs(n).toLocaleString("en-US")}
+function cl(n){return n>0?"pos":n<0?"neg":"zr"}
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function opt(a){return a.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join("")}
+var IC={list:"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",tg:"M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z",
+fl:"M4 21V4M4 4h13l-2 4 2 4H4",st:"M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z",tr:"M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3"};
+function svg(k){return '<svg viewBox="0 0 24 24"><path d="'+IC[k]+'"/></svg>'}
+var ST=[["wait","অপেক্ষায়"],["yes","পাস"],["no","আউট"]];
+$("qs").innerHTML=opt(ST);$("ss").innerHTML=opt([["","—"]].concat(ST));
+$("fs").innerHTML=opt([["","—"],["wait","অপেক্ষায়"],["yes","চ্যাম্পিয়ন (BOOYAH!)"],["no","হেরেছি"]]);
+var hs="",ms="",i;for(i=1;i<=12;i++)hs+="<option>"+i+"</option>";for(i=0;i<60;i++)ms+="<option>"+(i<10?"0":"")+i+"</option>";
+$("hh").innerHTML=hs;$("mm").innerHTML=ms;
+var FL=[["","সব"],["wait","অপেক্ষায়"],["out","আউট"],["semi","সেমিতে পৌঁছেছে"],["final","ফাইনালে পৌঁছেছে"],["champ","BOOYAH!"]];
+function chips(){$("ch").innerHTML=FL.map(function(f){return '<button type="button" class="chip'+(flt===f[0]?" on":"")+'" data-f="'+f[0]+'">'+f[1]+"</button>"}).join("")}
+$("ch").onclick=function(e){if(e.target.dataset.f===undefined)return;flt=e.target.dataset.f;chips();view()};
+function to24(){var h=(+$("hh").value)%12+($("ap").value==="PM"?12:0);return (h<10?"0":"")+h+":"+$("mm").value}
+function set24(t){var p=(t||"").split(":");if(p.length<2)return;var h=+p[0];$("ap").value=h>=12?"PM":"AM";$("hh").value=h%12||12;$("mm").value=p[1]}
+function show12(t){if(!t)return"সময় নেই";var p=t.split(":"),h=+p[0];return (h%12||12)+":"+p[1]+" "+(h>=12?"PM":"AM")}
+function nowSet(){var n=new Date();$("d").value=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);
+  set24(("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2))}
+function sync(){var a=$("qs").value==="yes";$("ss").disabled=!a;if(!a)$("ss").value="";
+  var b=a&&$("ss").value==="yes";$("fs").disabled=!b;if(!b)$("fs").value=""}
+function pv(){var p=(+$("pz").value||0)-(+$("fee").value||0),e=$("pv");e.textContent=(p>0?"+":"")+fm(p);e.className="pv "+(p>0?"pos":p<0?"neg":"")}
+$("qs").onchange=function(){if($("qs").value==="yes"&&!$("ss").value)$("ss").value="wait";sync()};
+$("ss").onchange=function(){if($("ss").value==="yes"&&!$("fs").value)$("fs").value="wait";sync()};
+$("fee").oninput=pv;$("pz").oninput=pv;
+function match(r,f){
+  if(f==="out")return r.qs==="no"||r.ss==="no"||r.fs==="no";
+  if(f==="champ")return r.fs==="yes";
+  if(f==="final")return r.qs==="yes"&&r.ss==="yes";
+  if(f==="semi")return r.qs==="yes";
+  if(f==="wait")return r.qs==="wait"||r.ss==="wait"||r.fs==="wait";
+  return true}
+function stg(r){var L=[["কোয়ালিফায়ার",r.qs],["সেমি",r.ss],["ফাইনাল",r.fs]],o=[];
+  L.forEach(function(x,i){if(!x[1])return;
+    if(i===2&&x[1]==="yes"){o.push('<span class="sg bh">★ BOOYAH!</span>');return}
+    var t=x[1]==="yes"?"✓ "+x[0]:x[1]==="no"?"✕ "+x[0]:"… "+x[0];
+    o.push('<span class="sg '+x[1]+'">'+t+"</span>")});
+  return o.length?'<div class="stg">'+o.join('<span class="ln"></span>')+"</div>":'<span style="color:var(--mu)">—</span>'}
+function view(){
+  var v=rows.filter(function(r){return match(r,flt)}).sort(function(x,y){return (y.d+(y.t||"")).localeCompare(x.d+(x.t||""))||y.id-x.id});
+  var fee=0,pz=0,qy=0,qd=0,sm=0,fn=0,ch=0;
+  v.forEach(function(r){fee+=r.fee;pz+=r.pz;if(r.qs==="yes")qy++;if(r.qs==="yes"||r.qs==="no")qd++;
+    if(r.qs==="yes")sm++;if(r.ss==="yes")fn++;if(r.fs==="yes")ch++});
+  var net=pz-fee;
+  var K2=[["list","মোট টুর্নামেন্ট",v.length],["tg","কোয়ালিফাই",qy+"/"+qd+(qd?" · "+Math.round(qy/qd*100)+"%":"")],["fl","সেমিতে পৌঁছেছি",sm],["st","ফাইনালে পৌঁছেছি",fn],["tr","BOOYAH!",ch]];
+  $("st").innerHTML='<div class="card hero"><div><small>'+(net>=0?"মোট লাভ":"মোট লস")+'</small><span class="net '+(net>0?"pos":net<0?"neg":"")+'">'+(net>0?"+":"")+fm(net)+'</span></div><div class="hm"><div><small>মোট এন্ট্রি ফি</small><b>'+fm(fee)+'</b></div><div><small>মোট প্রাইজ</small><b>'+fm(pz)+"</b></div></div></div>"+
+    K2.map(function(s){return '<div class="card k"><div class="ki">'+svg(s[0])+"</div><div><span>"+s[1]+"</span><b>"+s[2]+"</b></div></div>"}).join("");
+  $("tb").innerHTML=v.length?v.map(function(r){var p=r.pz-r.fee;
+    return '<tr><td data-l="তারিখ">'+r.d+"<small>"+show12(r.t)+'</small></td><td data-l="টুর্নামেন্ট"><b style="font-weight:600">'+esc(r.n)+'</b></td><td class="r mn" data-l="ফি">'+fm(r.fee)+'</td><td class="r mn" data-l="প্রাইজ">'+fm(r.pz)+
+    '</td><td class="r" data-l="লাভ/লস"><span class="pill '+cl(p)+'">'+(p>0?"+":"")+fm(p)+'</span></td><td class="fw" data-l="অবস্থা">'+stg(r)+'</td><td class="nt fw" data-l="নোট">'+esc(r.nt)+
+    '</td><td class="ax"><button class="x" title="এডিট" data-e="'+r.id+'">✎ এডিট</button><button class="x d" title="ডিলিট" data-x="'+r.id+'">✕</button></td></tr>'}).join("")
+    :'<tr><td colspan="8" class="e">কিছু পাওয়া যায়নি, উপরে থেকে টুর্নামেন্ট যোগ করো</td></tr>';
+}
+$("f").onsubmit=function(e){e.preventDefault();
+  var o={d:$("d").value,t:to24(),n:$("n").value.trim(),fee:+$("fee").value||0,pz:+$("pz").value||0,
+    qs:$("qs").value,ss:$("ss").value,fs:$("fs").value,nt:$("nt").value.trim()};
+  if(ed){var r=rows.filter(function(x){return x.id===ed})[0];if(r)Object.assign(r,o);ed=null;$("sb").textContent="যোগ করো";$("ft").textContent="নতুন টুর্নামেন্ট"}
+  else{o.id=Date.now();rows.push(o)}
+  save();$("n").value="";$("nt").value="";$("fee").value=0;$("pz").value=0;$("qs").value="wait";$("ss").value="";$("fs").value="";sync();pv();nowSet();view()};
+$("tb").onclick=function(e){var b=e.target.closest("button");if(!b)return;var x=b.dataset;
+  if(x.x&&confirm("মুছে ফেলবে?")){rows=rows.filter(function(r){return r.id!=x.x});save();view()}
+  if(x.e){var r=rows.filter(function(r){return r.id==x.e})[0];if(!r)return;ed=r.id;
+    $("d").value=r.d;set24(r.t);$("n").value=r.n;$("fee").value=r.fee;$("pz").value=r.pz;
+    $("qs").value=r.qs||"wait";sync();$("ss").value=r.ss||"";sync();$("fs").value=r.fs||"";$("nt").value=r.nt;pv();
+    $("sb").textContent="আপডেট করো";$("ft").textContent="এন্ট্রি এডিট করছো";window.scrollTo(0,0)}};
+var SL={wait:"অপেক্ষায়",yes:"পাস",no:"আউট","":""};
+function dl(name,txt,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click()}
+$("csv").onclick=function(){var h="Date,Time,Name,Fee,Prize,Profit,Qualifier,Semi,Final,Note\n";
+  dl("freefire-tournaments.csv","\ufeff"+h+rows.map(function(r){return [r.d,show12(r.t),r.n,r.fee,r.pz,r.pz-r.fee,SL[r.qs],SL[r.ss],r.fs==="yes"?"Booyah":SL[r.fs],r.nt].map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n"),"text/csv")};
+$("bk").onclick=function(){dl("tour-backup.json",JSON.stringify(rows),"application/json")};
+$("rs").onclick=function(){$("fi").click()};
+$("fi").onchange=function(){var f=this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{var d=JSON.parse(rd.result);if(Array.isArray(d)&&confirm("আগের ডাটা বদলে যাবে, ঠিক আছে?")){rows=d;fix();save();view()}}catch(e){alert("ফাইলটা ঠিক নেই")}};rd.readAsText(f)};
+load();chips();nowSet();sync();pv();view();
+</script>
+</body>
+</html>
